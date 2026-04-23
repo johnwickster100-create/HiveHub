@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+    overscroll-behavior: none;
+  }
+}
+
+@layer components {
+  /* Mobile shell — centered card on desktop, full-screen on mobile */
+  .mobile-shell {
+    @apply min-h-screen w-full max-w-md mx-auto bg-white relative;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+  }
+
+  .page-padding {
+    @apply px-4 pb-8;
+  }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply w-full bg-brand-500 text-white font-semibold py-4 rounded-2xl
+           text-base tracking-wide active:scale-95 transition-transform
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply w-full border border-gray-200 text-gray-700 font-medium py-3 rounded-2xl
+           text-sm active:bg-gray-50 transition-colors;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full border border-gray-200 rounded-xl px-4 py-3 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           placeholder:text-gray-400 bg-white;
+  }
+
+  /* Floating back button */
+  .back-btn {
+    @apply flex items-center gap-1 text-gray-500 text-sm font-medium
+           active:text-gray-800 transition-colors;
+  }
+
+  /* Sort tab */
+  .sort-tab {
+    @apply flex-1 py-2.5 text-sm font-medium rounded-xl transition-all;
+  }
+  .sort-tab-active {
+    @apply bg-white text-brand-600 shadow-sm;
+  }
+  .sort-tab-inactive {
+    @apply text-gray-500;
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+/* Page slide transitions */
+.page-enter {
+  animation: pageEnter 0.22s ease-out;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
